@@ -22,7 +22,7 @@ param(
     # Object (principal) ID of the managed identity (Logic App -> Identity -> System assigned)
     [string]$ObjectId = "xx-xx",
 
-    # Add the permission needed for the on-premises AD integration (API-driven provisioning bulkUpload)
+    # Add the permissions needed for the on-premises AD integration (API-driven provisioning)
     [switch]$IncludeOnPremProvisioning
 )
 
@@ -41,6 +41,7 @@ $PermissionNames = @(
 )
 if ($IncludeOnPremProvisioning) {
     $PermissionNames += "SynchronizationData-User.Upload"     # bulkUpload to the API-driven provisioning job
+    $PermissionNames += "AuditLog.Read.All"                   # Read the provisioning logs the bulkUpload response points to
 }
 
 # Entra ID role (DON'T CHANGE). Template ID of User Administrator is the same in every tenant.
